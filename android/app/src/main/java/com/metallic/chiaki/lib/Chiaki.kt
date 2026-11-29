@@ -564,7 +564,9 @@ data class DiscoveryServiceOptions(
 	val hostsMax: ULong,
 	val hostDropPings: ULong,
 	val pingMs: ULong,
-	val sendAddr: InetSocketAddress
+	/** Only its address family is used if sendHost is set. */
+	val sendAddr: InetSocketAddress,
+	val sendHost: String? = null
 )
 
 class DiscoveryService(
