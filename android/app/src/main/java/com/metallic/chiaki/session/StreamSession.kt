@@ -28,6 +28,7 @@ class StreamSession(
 	val connectInfo: ConnectInfo,
 	val logManager: LogManager,
 	val logVerbose: Boolean,
+	val gyroAim: GyroAim,
 	val input: StreamInput,
 	private val rumbleEnabled: Boolean,
 	private val hapticsRumbleLevel: Preferences.HapticsRumbleLevel,
@@ -112,6 +113,7 @@ class StreamSession(
 			hapticsRumble = HapticsRumble(hapticsRumbleLevel) { l, r -> router.onHapticRumble(l, r) }
 			tickHandler.post(hapticsTick)
 			val session = Session(connectInfo, logManager.createNewFile().file.absolutePath, logVerbose)
+			session.setGyroAim(gyroAim)
 			_state.value = StreamStateConnecting
 			session.eventCallback = { eventCallback(session, it) }
 			session.start()

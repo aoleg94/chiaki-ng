@@ -95,6 +95,7 @@ private class ChiakiNative
 		@JvmStatic external fun sessionJoin(ptr: Long): Int
 		@JvmStatic external fun sessionSetSurface(ptr: Long, surface: Surface?)
 		@JvmStatic external fun sessionSetControllerState(ptr: Long, controllerState: ControllerState)
+		@JvmStatic external fun sessionSetGyroAim(ptr: Long, activation: Int, sensitivity: Float, antiDeadzone: Float, invertY: Boolean)
 		@JvmStatic external fun sessionSetLoginPin(ptr: Long, pin: String)
 		@JvmStatic external fun motionTrackerCreate(): Long
 		@JvmStatic external fun motionTrackerFree(ptr: Long)
@@ -359,6 +360,9 @@ data class HapticIntensityEvent(val intensity: DualSenseIntensity): Event()
 data class TriggerIntensityEvent(val intensity: DualSenseIntensity): Event()
 data class HapticStrengthEvent(val left: Int, val right: Int): Event()
 
+/** See ChiakiGyroAim in lib/include/chiaki/gyroaim.h */
+data class GyroAim(val activation: Int, val sensitivity: Float, val antiDeadzone: Float, val invertY: Boolean)
+
 class CreateError(val errorCode: ErrorCode): Exception("Failed to create a native object: $errorCode")
 
 class Session(connectInfo: ConnectInfo, logFile: String?, logVerbose: Boolean)
@@ -461,6 +465,11 @@ class Session(connectInfo: ConnectInfo, logFile: String?, logVerbose: Boolean)
 	fun setControllerState(controllerState: ControllerState)
 	{
 		ChiakiNative.sessionSetControllerState(nativePtr, controllerState)
+	}
+
+	fun setGyroAim(gyroAim: GyroAim)
+	{
+		ChiakiNative.sessionSetGyroAim(nativePtr, gyroAim.activation, gyroAim.sensitivity, gyroAim.antiDeadzone, gyroAim.invertY)
 	}
 
 	fun setLoginPin(pin: String)

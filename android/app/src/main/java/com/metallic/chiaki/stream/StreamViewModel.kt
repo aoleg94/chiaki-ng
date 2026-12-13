@@ -20,7 +20,7 @@ class StreamViewModel(val application: Application, val connectInfo: ConnectInfo
 	private var _session: StreamSession? = null
 	private val backends = TriggerOutputBackends(application, preferences)
 	val input = StreamInput(application, preferences)
-	val session = StreamSession(connectInfo, logManager, preferences.logVerbose, input,
+	val session = StreamSession(connectInfo, logManager, preferences.logVerbose, preferences.gyroAim, input,
 		preferences.rumbleEnabled, preferences.hapticsRumbleLevel, backends)
 
 	private var _onScreenControlsEnabled = MutableLiveData<Boolean>(preferences.onScreenControlsEnabled)

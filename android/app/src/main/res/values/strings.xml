@@ -131,6 +131,19 @@
     <string name="connect_options_video">Video</string>
     <string name="connect_options_audio">Audio</string>
     <string name="action_connect">Connect</string>
+    <string name="preferences_category_title_gyro_aim">Gyro Aiming</string>
+    <string name="preferences_category_summary_gyro_aim">Moves the right stick when you turn the controller, for games without gyro aiming of their own. Needs Motion to be on.</string>
+    <string name="preferences_gyro_aim_activation_title">Activation</string>
+    <string name="preferences_gyro_aim_activation_off">Off</string>
+    <string name="preferences_gyro_aim_activation_always">Always</string>
+    <string name="preferences_gyro_aim_activation_l2">While L2 is held</string>
+    <string name="preferences_gyro_aim_activation_l1">While L1 is held</string>
+    <string name="preferences_gyro_aim_sensitivity_title">Sensitivity (%)</string>
+    <string name="preferences_gyro_aim_sensitivity_summary">At 100, turning at 120°/s gives full stick</string>
+    <string name="preferences_gyro_aim_anti_deadzone_title">Anti-Deadzone (%)</string>
+    <string name="preferences_gyro_aim_anti_deadzone_summary">Smallest stick movement, to get past the game\'s own deadzone</string>
+    <string name="preferences_gyro_aim_invert_y_title">Invert Vertical</string>
+    <string name="preferences_gyro_aim_invert_y_summary">Tilting the controller up aims down</string>
 
     <!-- Don't localize these -->
     <string name="preferences_discovery_enabled_key">discovery_enabled</string>
@@ -153,4 +166,8 @@
     <string name="preferences_codec_key">stream_codec</string>
     <string name="preferences_video_enabled_key">stream_video_enabled</string>
     <string name="preferences_audio_enabled_key">stream_audio_enabled</string>
+    <string name="preferences_gyro_aim_activation_key">gyro_aim_activation</string>
+    <string name="preferences_gyro_aim_sensitivity_key">gyro_aim_sensitivity</string>
+    <string name="preferences_gyro_aim_anti_deadzone_key">gyro_aim_anti_deadzone</string>
+    <string name="preferences_gyro_aim_invert_y_key">gyro_aim_invert_y</string>
 </resources>
